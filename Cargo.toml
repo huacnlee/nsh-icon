@@ -31,8 +31,13 @@ nsh-testing = { version = ">=0.7", default-features = false }
 name = "nsh_icon"
 
 [dependencies]
+nsh-core.workspace = true
+
 # Icons are SVG: without `svg` (off in an app whose nsh-platform-* crates turn
-# default features off) the native backends draw nothing for them.
+# default features off) the native backends draw nothing for them. The web
+# runtime leaves `svg` off, as the browser draws SVG itself: turning it on there
+# would only add an SVG parser and its fonts to the app's `nsh.wasm`.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 nsh-core = { workspace = true, features = ["svg"] }
 
 [dev-dependencies]
